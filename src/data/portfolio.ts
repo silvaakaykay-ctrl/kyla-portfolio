@@ -170,7 +170,7 @@ export const portfolioData = {
       qrCodeSeed: "KYLA-LAGUMBAY-DSSC-BSIT-2026",
     },
     socials: [
-      { label: "GitHub", handle: "github.com/kylalagumbay", href: "https://github.com" },
+      { label: "GitHub", handle: "github.com/silvaakaykay-ctrl", href: "https://github.com/silvaakaykay-ctrl" },
       { label: "LinkedIn", handle: "linkedin.com/in/kylalagumbay", href: "https://linkedin.com" },
       { label: "Email", handle: "silvaakaykay@gmail.com", href: "mailto:silvaakaykay@gmail.com" },
     ],
