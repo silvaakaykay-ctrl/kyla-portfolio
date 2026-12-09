@@ -29,10 +29,11 @@ export interface ProjectItem {
   features: string[];
   tech: string[];
   liveUrl: string;
-  githubUrl: string;
+  githubUrl?: string;
   theme: "emerald" | "cyan" | "amber" | "violet" | "rose" | "slate";
   visualType:
     | "hydro-monitor"
+    | "figma-transfer"
     | "cafe-loyalty"
     | "solar-sms"
     | "campus-portal"
@@ -226,6 +227,43 @@ export const portfolioData = {
         { label: "Deployment", value: "Live Web" },
       ],
     },
+    {
+      id: "figma-make-app",
+      index: "02",
+      title: "Figma Make App",
+      subtitle: "Cross-Platform Wireless File Transfer & Sync Interface",
+      category: "Full-Stack",
+      year: "2026",
+      status: "Live Production",
+      role: "UI/UX & Interactive App Designer",
+      summary:
+        "Enables fast, seamless file transfers across platforms with an intuitive interface for effortless wireless sharing and synchronization.",
+      challenge:
+        "Sharing project assets, documents, and media across phones, laptops, and desktop browsers often requires cables, cluttered cloud links, or platform-locked tools.",
+      solution:
+        "Designed and launched an interactive cross-platform wireless sharing interface built with Figma Make, streamlining peer-to-peer device pairing, drag-and-drop queues, and real-time sync status across screen sizes.",
+      architecture: [
+        "Responsive multi-device layout adapting seamlessly across mobile, tablet, and desktop viewports",
+        "Intuitive drag-and-drop transfer queue with live progress states and clear device pairing indicators",
+        "Cross-platform wireless sharing UX engineered to minimize friction between Android, iOS, and desktop",
+        "Published directly as an interactive web application via Figma Sites for instant browser access",
+      ],
+      features: [
+        "Cross-Platform Wireless File Sharing Flow",
+        "Real-Time Transfer Progress & Sync Status",
+        "Clean Device Discovery & Pairing UI",
+        "Touch-Friendly Responsive Mobile & Desktop Layout",
+      ],
+      tech: ["Figma Make", "UI/UX Design", "React", "Tailwind CSS", "Responsive Web"],
+      liveUrl: "https://lever-opal-96538117.figma.site/",
+      theme: "violet",
+      visualType: "figma-transfer",
+      metrics: [
+        { label: "Platform Reach", value: "Cross-OS" },
+        { label: "Transfer Flow", value: "Wireless" },
+        { label: "Deployment", value: "Figma Site" },
+      ],
+    },
   ] as ProjectItem[],
 
   techCategories: [
@@ -290,7 +328,7 @@ export const portfolioData = {
       versionOrRole: "Hooks • Transitions • Modular UI",
       context: "Reusable component design systems, interactive modal flows, and live state-driven web interfaces.",
       proficiency: "Primary",
-      projectIds: [],
+      projectIds: ["figma-make-app"],
       glyph: "Re",
     },
     {
@@ -325,7 +363,7 @@ export const portfolioData = {
       versionOrRole: "Responsive Grids • Dark UI Systems",
       context: "Precision hairline borders, obsidian surface scales, and rapid responsive styling for modern web apps.",
       proficiency: "Primary",
-      projectIds: [],
+      projectIds: ["figma-make-app"],
       glyph: "TW",
     },
     {
@@ -460,10 +498,10 @@ export const portfolioData = {
       name: "Figma",
       category: "Design & DevOps",
       tag: "UI/UX Prototyping",
-      versionOrRole: "Wireframes • Dashboard Hierarchy • Tokens",
-      context: "Designing readable dark telemetry layouts, dashboard cards, and interactive prototypes before writing code.",
+      versionOrRole: "Figma Make • Wireframes • Design Tokens",
+      context: "Designing readable dark telemetry layouts, interactive Figma Make apps, and responsive UI prototypes.",
       proficiency: "Primary",
-      projectIds: ["hydro-monitor"],
+      projectIds: ["hydro-monitor", "figma-make-app"],
       glyph: "FG",
     },
     {
@@ -520,7 +558,7 @@ export const portfolioData = {
         "Interactive 3D Canvases with Graceful Fallbacks",
         "Clear Information Hierarchy for Data-Dense Screens",
       ],
-      featuredProjectId: "hydro-monitor",
+      featuredProjectId: "figma-make-app",
       accent: "cyan",
     },
     {

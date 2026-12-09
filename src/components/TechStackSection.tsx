@@ -202,7 +202,12 @@ export function TechStackSection({ onOpenProject }: TechStackSectionProps) {
                   {tech.projectIds.length > 0 ? (
                     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-cyan-300/90">
                       <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                      Used in HydroMonitor
+                      {tech.projectIds.length === 1
+                        ? `Used in ${
+                            portfolioData.projects.find((p) => p.id === tech.projectIds[0])
+                              ?.title ?? "Project"
+                          }`
+                        : `${tech.projectIds.length} live projects`}
                     </span>
                   ) : (
                     <span className="font-mono text-[10px] text-[#71717A]">

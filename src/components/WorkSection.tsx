@@ -131,8 +131,8 @@ export function WorkSection({
           layout
           className={
             filteredProjects.length === 1
-              ? "grid grid-cols-1 gap-6"
-              : "grid grid-cols-1 md:grid-cols-2 gap-6"
+              ? "grid grid-cols-1 gap-5 sm:gap-6"
+              : "grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
           }
         >
           <AnimatePresence mode="popLayout">
@@ -176,22 +176,22 @@ export function WorkSection({
 
                   {/* Card Copy & Metadata */}
                   <div
-                    className={`p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5 ${
+                    className={`p-5 sm:p-7 flex-1 flex flex-col justify-between gap-5 ${
                       isSpotlight ? "lg:col-span-6" : ""
                     }`}
                   >
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="font-mono text-[11px] tracking-[0.12em] text-[#71717A] uppercase">
+                      <div className="flex flex-wrap items-center justify-between gap-2.5">
+                        <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] text-[#71717A] uppercase">
                           {project.role} • {project.year}
                         </span>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2.5 shrink-0">
                           <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/[0.05] hover:bg-emerald-500/15 border border-white/[0.1] hover:border-emerald-400/35 font-mono text-[10px] text-[#D4D4D8] hover:text-emerald-200 transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.05] hover:bg-emerald-500/15 border border-white/[0.1] hover:border-emerald-400/35 font-mono text-[10px] text-[#D4D4D8] hover:text-emerald-200 transition-colors"
                           >
                             Live
                             <ExternalLink className="w-2.5 h-2.5" />
@@ -204,26 +204,24 @@ export function WorkSection({
                       </div>
 
                       <div>
-                        <h3 className="font-serif italic text-3xl sm:text-4xl text-[#FAFAFA] tracking-tight group-hover:text-white transition-colors">
+                        <h3 className="font-serif italic text-2xl sm:text-3xl lg:text-[2.1rem] text-[#FAFAFA] tracking-tight group-hover:text-white transition-colors leading-tight">
                           {project.title}
                         </h3>
-                        {isSpotlight && (
-                          <p className="mt-1 font-mono text-xs text-cyan-300/85">
-                            {project.subtitle}
-                          </p>
-                        )}
+                        <p className="mt-1 font-mono text-[11px] text-cyan-300/80 leading-snug">
+                          {project.subtitle}
+                        </p>
                       </div>
 
                       <p
                         className={`text-sm text-[#A1A1AA] leading-relaxed ${
-                          isSpotlight ? "" : "line-clamp-2"
+                          isSpotlight ? "" : "line-clamp-3"
                         }`}
                       >
                         {project.summary}
                       </p>
 
                       {isSpotlight && (
-                        <div className="grid grid-cols-3 gap-2.5 pt-2">
+                        <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2.5 pt-2">
                           {project.metrics.map((m) => (
                             <div
                               key={m.label}
@@ -317,7 +315,7 @@ export function WorkSection({
 
                 <div className="p-6 sm:p-7 space-y-7">
                   {/* Metrics Strip */}
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {selectedProject.metrics.map((m) => (
                       <div
                         key={m.label}
@@ -409,25 +407,27 @@ export function WorkSection({
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
                     <a
                       href={selectedProject.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FAFAFA] text-[#09090B] text-xs font-semibold hover:bg-white transition-colors"
+                      className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#FAFAFA] text-[#09090B] text-xs font-semibold hover:bg-white transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       Open Live Demo
                     </a>
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#18181D] border border-white/15 hover:border-white/30 text-[#FAFAFA] text-xs font-medium transition-colors"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      GitHub Repository
-                    </a>
+                    {selectedProject.githubUrl && (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#18181D] border border-white/15 hover:border-white/30 text-[#FAFAFA] text-xs font-medium transition-colors"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        GitHub Repository
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

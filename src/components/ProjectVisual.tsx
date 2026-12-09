@@ -55,17 +55,17 @@ export function ProjectVisual({ project, compact = false }: ProjectVisualProps) 
       <div className="absolute inset-0 grid-overlay opacity-50" />
 
       {/* Top Window Chrome Bar */}
-      <div className="relative z-10 flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06] bg-black/40 backdrop-blur-sm">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-white/20" />
-          <span className="h-2 w-2 rounded-full bg-white/15" />
-          <span className="h-2 w-2 rounded-full bg-white/10" />
-          <span className="ml-2 font-mono text-[10px] tracking-[0.14em] text-[#A1A1AA]">
+      <div className="relative z-10 flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-b border-white/[0.06] bg-black/40 backdrop-blur-sm">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-white/20" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-white/15" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-white/10" />
+          <span className="ml-1.5 sm:ml-2 font-mono text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] text-[#A1A1AA] truncate">
             {project.index} • {project.category} • {project.year}
           </span>
         </div>
         <span
-          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border font-mono text-[9px] tracking-wider uppercase ${style.badge}`}
+          className={`inline-flex shrink-0 items-center gap-1.5 px-2 py-0.5 rounded-full border font-mono text-[8px] sm:text-[9px] tracking-wider uppercase ${style.badge}`}
         >
           <span className={`h-1.5 w-1.5 rounded-full ${style.bar}`} />
           {project.status}
@@ -73,40 +73,40 @@ export function ProjectVisual({ project, compact = false }: ProjectVisualProps) 
       </div>
 
       {/* Bespoke Project UI Mockup Body */}
-      <div className="relative z-10 h-[calc(100%-36px)] p-4 sm:p-5 flex items-center justify-center">
+      <div className="relative z-10 h-[calc(100%-36px)] p-3 sm:p-5 flex items-center justify-center">
         {project.visualType === "hydro-monitor" && (
-          <div className="w-full max-w-md rounded-xl bg-[#101218] border border-cyan-400/20 p-4 space-y-3 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="font-mono text-[9px] text-cyan-300 tracking-widest uppercase">
+          <div className="w-full max-w-md rounded-xl bg-[#101218] border border-cyan-400/20 p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-2xl">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="font-mono text-[8px] sm:text-[9px] text-cyan-300 tracking-widest uppercase truncate">
                   HYDROMONITOR // MICRO-HYDRO TURBINE
                 </div>
-                <div className="text-xs font-medium text-[#FAFAFA] mt-0.5">
+                <div className="text-[11px] sm:text-xs font-medium text-[#FAFAFA] mt-0.5 truncate">
                   Live Generation &amp; Hydraulic Telemetry
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/30 font-mono text-[9px] text-cyan-200">
+              <span className="inline-flex shrink-0 items-center gap-1.5 px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/30 font-mono text-[8px] sm:text-[9px] text-cyan-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse" />
                 ONLINE
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-lg bg-white/[0.03] border border-white/[0.07] p-2">
-                <div className="font-mono text-[9px] text-[#71717A]">OUTPUT</div>
-                <div className="font-mono text-sm text-cyan-300 font-semibold">148.6 W</div>
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+              <div className="rounded-lg bg-white/[0.03] border border-white/[0.07] p-1.5 sm:p-2 min-w-0">
+                <div className="font-mono text-[8px] sm:text-[9px] text-[#71717A] truncate">OUTPUT</div>
+                <div className="font-mono text-xs sm:text-sm text-cyan-300 font-semibold truncate">148.6 W</div>
               </div>
-              <div className="rounded-lg bg-white/[0.03] border border-white/[0.07] p-2">
-                <div className="font-mono text-[9px] text-[#71717A]">TURBINE</div>
-                <div className="font-mono text-sm text-emerald-300 font-semibold">1,240 RPM</div>
+              <div className="rounded-lg bg-white/[0.03] border border-white/[0.07] p-1.5 sm:p-2 min-w-0">
+                <div className="font-mono text-[8px] sm:text-[9px] text-[#71717A] truncate">TURBINE</div>
+                <div className="font-mono text-xs sm:text-sm text-emerald-300 font-semibold truncate">1,240 RPM</div>
               </div>
-              <div className="rounded-lg bg-white/[0.03] border border-white/[0.07] p-2">
-                <div className="font-mono text-[9px] text-[#71717A]">FLOW RATE</div>
-                <div className="font-mono text-sm text-[#FAFAFA] font-semibold">18.4 L/m</div>
+              <div className="rounded-lg bg-white/[0.03] border border-white/[0.07] p-1.5 sm:p-2 min-w-0">
+                <div className="font-mono text-[8px] sm:text-[9px] text-[#71717A] truncate">FLOW RATE</div>
+                <div className="font-mono text-xs sm:text-sm text-[#FAFAFA] font-semibold truncate">18.4 L/m</div>
               </div>
             </div>
             {/* Hydro Power Curve Bars */}
             <div className="space-y-1">
-              <div className="flex items-end gap-1 h-9">
+              <div className="flex items-end gap-1 h-8 sm:h-9">
                 {[42, 48, 56, 60, 68, 72, 76, 82, 79, 85, 88, 84, 90, 86, 92, 89].map(
                   (h, idx) => (
                     <div
@@ -117,9 +117,51 @@ export function ProjectVisual({ project, compact = false }: ProjectVisualProps) 
                   )
                 )}
               </div>
-              <div className="flex items-center justify-between font-mono text-[9px] text-[#71717A]">
+              <div className="flex items-center justify-between font-mono text-[8px] sm:text-[9px] text-[#71717A]">
                 <span>VOLTAGE 12.8V DC</span>
                 <span className="text-cyan-300/90">EFFICIENCY 91.4%</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {project.visualType === "figma-transfer" && (
+          <div className="w-full max-w-md rounded-xl bg-[#12111A] border border-violet-400/25 p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-2xl">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="font-mono text-[8px] sm:text-[9px] text-violet-300 tracking-widest uppercase truncate">
+                  FIGMA MAKE // WIRELESS FILE SYNC
+                </div>
+                <div className="text-[11px] sm:text-xs font-medium text-[#FAFAFA] mt-0.5 truncate">
+                  Cross-Platform Peer Transfer
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1.5 px-2 py-0.5 rounded bg-violet-500/15 border border-violet-400/30 font-mono text-[8px] sm:text-[9px] text-violet-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                PAIRED
+              </span>
+            </div>
+
+            {/* Active Transfer Bar */}
+            <div className="rounded-lg bg-white/[0.03] border border-white/[0.07] p-2.5 space-y-1.5">
+              <div className="flex items-center justify-between gap-2 font-mono text-[9px]">
+                <span className="text-[#FAFAFA] truncate">Design_Assets_v2.zip</span>
+                <span className="text-violet-300 shrink-0">84% • 42 MB/s</span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div className="h-full w-[84%] rounded-full bg-gradient-to-r from-violet-400 via-cyan-300 to-emerald-300" />
+              </div>
+            </div>
+
+            {/* Synced Queue & Devices */}
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <div className="rounded-lg bg-white/[0.03] border border-white/[0.06] px-2.5 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+                <span className="text-[10px] text-[#D4D4D8] truncate">Laptop ↔ Phone</span>
+                <span className="font-mono text-[8px] text-emerald-300 shrink-0">SYNCED</span>
+              </div>
+              <div className="rounded-lg bg-white/[0.03] border border-white/[0.06] px-2.5 py-1.5 flex items-center justify-between gap-1.5 min-w-0">
+                <span className="text-[10px] text-[#D4D4D8] truncate">Web • Mobile</span>
+                <span className="font-mono text-[8px] text-cyan-300 shrink-0">INSTANT</span>
               </div>
             </div>
           </div>
